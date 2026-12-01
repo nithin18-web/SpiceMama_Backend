@@ -4,6 +4,7 @@ import { h, icon, links } from './ui.js';
 import { lookFor, primaryImage } from './product-look.js';
 import { initStockist } from './stockist.js';
 import { playDust } from './hero-dust.js';
+import { initFactoryFilm } from './factory-film.js';
 
 const HOME_LIMIT = 12;
 
@@ -288,6 +289,7 @@ function equalizeRecipes() {
 addEventListener('resize', equalizeRecipes);
 
 initStockist(document.getElementById('stockist-card'));
+initFactoryFilm(document.querySelector('.ffilm'));
 
 if (document.fonts?.ready) document.fonts.ready.then(() => { layout(); update(); equalizeRecipes(); });
 addEventListener('load', () => { layout(); update(); equalizeRecipes(); });

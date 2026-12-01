@@ -206,3 +206,56 @@ footer.site-foot { background: var(--ivory); padding: clamp(60px, 7vw, 100px) va
 .toast.bad { background: var(--red-deep) }
 @keyframes toast-in { from { opacity: 0; transform: translateY(10px) } }
 @media (prefers-reduced-motion: reduce) { .toast { animation: none } }
+
+/* ---------- page entrance (inner pages) ----------
+   html.intro is set in each page's <head> only when reduced motion is off, so nothing here runs for
+   people who asked for less motion. Short and quiet (under a second) because these pages are opened
+   often: the menu drops in, the heading rises out of a mask, then the rest follows in a short cascade.
+   Content that arrives later from the API (product cards, the product itself) animates as it is added. */
+.intro .nav { animation: pg-down .6s var(--ease-out) both }
+.intro .page-head .eyebrow,
+.intro .page-head .crumbs,
+.intro .lost .eyebrow { animation: pg-up .6s var(--ease-out) .08s both }
+.intro .page-head h1,
+.intro .lost h1 { animation: pg-mask .9s var(--ease-out) .14s both }
+.intro .page-head .lede,
+.intro .lost h1 + p { animation: pg-up .7s var(--ease-out) .3s both }
+.intro .about-hero .since { animation: pg-rise 1.1s var(--ease-out) .2s both }
+.intro .lost .code { animation: pg-rise 1.2s var(--ease-out) .1s both }
+.intro .lost .search { animation: pg-up .7s var(--ease-out) .42s both }
+.intro .lost .actions-row { animation: pg-up .7s var(--ease-out) .52s both }
+.intro .toolbar { animation: pg-up .7s var(--ease-out) .4s both }
+
+/* product cards: a quick cascade each time a set of cards is shown */
+.intro .pgrid > .pcard { animation: pg-card .5s var(--ease-out) both }
+.intro .pgrid > .pcard:nth-child(2) { animation-delay: 40ms }
+.intro .pgrid > .pcard:nth-child(3) { animation-delay: 80ms }
+.intro .pgrid > .pcard:nth-child(4) { animation-delay: 120ms }
+.intro .pgrid > .pcard:nth-child(5) { animation-delay: 160ms }
+.intro .pgrid > .pcard:nth-child(6) { animation-delay: 200ms }
+.intro .pgrid > .pcard:nth-child(7) { animation-delay: 240ms }
+.intro .pgrid > .pcard:nth-child(n + 8) { animation-delay: 280ms }
+
+/* product page: the pack slides in beside the details once the product has loaded */
+.intro .pd:not(.pd-skel) .gallery { animation: pg-pack .9s var(--ease-out) both }
+.intro .pd:not(.pd-skel) .pd-info > * { animation: pg-up .6s var(--ease-out) both }
+.intro .pd:not(.pd-skel) .pd-info > :nth-child(2) { animation-delay: 60ms }
+.intro .pd:not(.pd-skel) .pd-info > :nth-child(3) { animation-delay: 120ms }
+.intro .pd:not(.pd-skel) .pd-info > :nth-child(4) { animation-delay: 180ms }
+.intro .pd:not(.pd-skel) .pd-info > :nth-child(n + 5) { animation-delay: 240ms }
+
+@keyframes pg-down { from { opacity: 0; transform: translateY(-14px) } }
+@keyframes pg-up { from { opacity: 0; transform: translateY(16px) } }
+@keyframes pg-card { from { opacity: 0; transform: translateY(14px) } }
+@keyframes pg-rise { from { opacity: 0; transform: translateY(18%) } }
+@keyframes pg-pack { from { opacity: 0; transform: translateX(-24px) rotate(-2deg) } }
+/* the heading rises from behind its own baseline; the inset leaves room for descenders */
+@keyframes pg-mask {
+  from { clip-path: inset(-10% -5% 100% -5%); transform: translateY(32px) }
+  to { clip-path: inset(-10% -5% -25% -5%); transform: none }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro .nav, .intro .page-head *, .intro .lost *, .intro .toolbar, .intro .pgrid > .pcard,
+  .intro .pd .gallery, .intro .pd .pd-info > * { animation: none }
+}
