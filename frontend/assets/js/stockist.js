@@ -1,7 +1,7 @@
 // Stockist enquiry: no form (out of scope). The visitor picks what kind of business they are,
 // and the email / WhatsApp buttons open with a ready-made message they can edit and send.
-import { config } from './config.js';
-import { links } from './ui.js';
+import { config } from './config.js?v=20261202b';
+import { links } from './ui.js?v=20261202b';
 
 export function initStockist(root) {
   if (!root) return;

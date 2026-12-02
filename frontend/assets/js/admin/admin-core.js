@@ -1,7 +1,7 @@
 // Shared admin behaviour: session check, sidebar, sign-out, error handling, form field errors.
 // Hiding admin pages is not security: the API enforces sessions and roles on every request.
-import { api, ApiError, describeError } from '../api-client.js';
-import { h, toast } from '../ui.js';
+import { api, ApiError, describeError } from '../api-client.js?v=20261202b';
+import { h, toast } from '../ui.js?v=20261202b';
 
 export function loginUrl() {
   const next = location.pathname + location.search;

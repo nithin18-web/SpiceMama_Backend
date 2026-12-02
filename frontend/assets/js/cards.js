@@ -1,6 +1,6 @@
 // Product card used on the catalogue and in "more like this". Mirrors the design's pack cards.
-import { h, links } from './ui.js';
-import { lookFor, primaryImage } from './product-look.js';
+import { h, links } from './ui.js?v=20261202b';
+import { lookFor, primaryImage } from './product-look.js?v=20261202b';
 
 export function productCard(p, { headingLevel = 3, eager = false } = {}) {
   const look = lookFor(p);

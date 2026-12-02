@@ -1,7 +1,7 @@
 // Admin categories: list, add, edit (the contract has no delete; hide a category instead).
-import { api } from '../api-client.js';
-import { h, toast, slugify } from '../ui.js';
-import { requireAdmin, reportError, setFieldErrors, errorSummary, busy } from './admin-core.js';
+import { api } from '../api-client.js?v=20261202b';
+import { h, toast, slugify } from '../ui.js?v=20261202b';
+import { requireAdmin, reportError, setFieldErrors, errorSummary, busy } from './admin-core.js?v=20261202b';
 
 await requireAdmin();
 

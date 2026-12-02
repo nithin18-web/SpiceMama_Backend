@@ -1,6 +1,6 @@
 // The one place the frontend talks to the backend. Follows the root API_CONTRACT.yaml exactly.
 // Same-origin /api/v1, session cookie for admin, X-CSRF-Token on every admin change.
-import { config } from './config.js';
+import { config } from './config.js?v=20261202b';
 
 export class ApiError extends Error {
   constructor(status, code, message, fields = {}) {

@@ -1,10 +1,10 @@
 // Home page: loads the range from the API and runs the design's scroll scenes.
-import { api, describeError } from './api-client.js';
-import { h, icon, links } from './ui.js';
-import { lookFor, primaryImage } from './product-look.js';
-import { initStockist } from './stockist.js';
-import { playDust } from './hero-dust.js';
-import { initFactoryFilm } from './factory-film.js';
+import { api, describeError } from './api-client.js?v=20261202b';
+import { h, icon, links } from './ui.js?v=20261202b';
+import { lookFor, primaryImage } from './product-look.js?v=20261202b';
+import { initStockist } from './stockist.js?v=20261202b';
+import { playDust } from './hero-dust.js?v=20261202b';
+import { initFactoryFilm } from './factory-film.js?v=20261202b';
 
 const HOME_LIMIT = 12;
 

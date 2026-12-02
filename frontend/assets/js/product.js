@@ -1,10 +1,10 @@
 // Product detail: reads ?slug=, loads GET /products/{slug}, then a few more from the same category.
-import { api, ApiError, describeError } from './api-client.js';
-import { config } from './config.js';
-import { h, icon, links, stateBlock } from './ui.js';
-import { artFor, lookFor } from './product-look.js';
-import { productCard } from './cards.js';
-import { observeReveals } from './site.js';
+import { api, ApiError, describeError } from './api-client.js?v=20261202b';
+import { config } from './config.js?v=20261202b';
+import { h, icon, links, stateBlock } from './ui.js?v=20261202b';
+import { artFor, lookFor } from './product-look.js?v=20261202b';
+import { productCard } from './cards.js?v=20261202b';
+import { observeReveals } from './site.js?v=20261202b';
 
 const box = document.getElementById('product');
 const crumbs = document.getElementById('crumbs');

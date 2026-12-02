@@ -1,8 +1,8 @@
 // Add / edit a product, change its status, upload and manage photos.
-import { api } from '../api-client.js';
-import { config } from '../config.js';
-import { h, toast, slugify, links } from '../ui.js';
-import { requireAdmin, reportError, setFieldErrors, errorSummary, busy, statusBadge, confirmDialog, handleAuthError, publishProblems, publishMessage, publishFailure } from './admin-core.js';
+import { api } from '../api-client.js?v=20261202b';
+import { config } from '../config.js?v=20261202b';
+import { h, toast, slugify, links } from '../ui.js?v=20261202b';
+import { requireAdmin, reportError, setFieldErrors, errorSummary, busy, statusBadge, confirmDialog, handleAuthError, publishProblems, publishMessage, publishFailure } from './admin-core.js?v=20261202b';
 
 await requireAdmin();
 

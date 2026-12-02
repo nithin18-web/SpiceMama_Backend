@@ -27,4 +27,24 @@ for (const path of files) {
   total += count;
   if (count) console.log(`${path.slice(root.length)}: ${count} links`);
 }
-console.log(`Stamped ${total} asset links with ?v=${stamp}`);
+// Scripts import each other ('./config.js'); those URLs are cached too, so stamp every relative import in
+// every script the same way (one stamp everywhere keeps each module a single instance).
+const jsDir = join(root, 'frontend/assets/js');
+const imports = /((?:from|import)\s*\(?\s*['"])(\.{1,2}\/[^'"?]+\.js)(?:\?v=[A-Za-z0-9-]*)?(['"])/g;
+let jsTotal = 0;
+const scripts = [
+  ...readdirSync(jsDir).filter((f) => f.endsWith('.js')).map((f) => join(jsDir, f)),
+  ...readdirSync(join(jsDir, 'admin')).filter((f) => f.endsWith('.js')).map((f) => join(jsDir, 'admin', f)),
+];
+for (const path of scripts) {
+  const before = readFileSync(path, 'utf8');
+  let count = 0;
+  const after = before.replace(imports, (all, a, url, z) => {
+    if (url.includes('/mock/')) return all; // development-only adapter, never deployed
+    count++;
+    return `${a}${url}?v=${stamp}${z}`;
+  });
+  if (after !== before) writeFileSync(path, after);
+  jsTotal += count;
+}
+console.log(`Stamped ${total} asset links and ${jsTotal} script imports with ?v=${stamp}`);

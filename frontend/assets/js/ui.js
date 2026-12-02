@@ -1,5 +1,5 @@
 // Small DOM helpers. Everything from the API is set as text, never as HTML.
-import { config } from './config.js';
+import { config } from './config.js?v=20261202b';
 
 export function h(tag, attrs = {}, ...children) {
   const el = document.createElement(tag);

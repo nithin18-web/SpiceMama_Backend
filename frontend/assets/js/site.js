@@ -1,6 +1,6 @@
 // Shared behaviour for every public page: phone menu, current-page link, reveal on scroll.
-import { config } from './config.js';
-import { h } from './ui.js';
+import { config } from './config.js?v=20261202b';
+import { h } from './ui.js?v=20261202b';
 
 function initMenu() {
   const btn = document.querySelector('.menu-btn');

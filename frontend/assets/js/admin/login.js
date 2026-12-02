@@ -1,7 +1,7 @@
 // Admin sign-in. Generic failure message on purpose (never says which part was wrong).
-import { api, ApiError, describeError } from '../api-client.js';
-import { config } from '../config.js';
-import { h } from '../ui.js';
+import { api, ApiError, describeError } from '../api-client.js?v=20261202b';
+import { config } from '../config.js?v=20261202b';
+import { h } from '../ui.js?v=20261202b';
 
 const form = document.getElementById('login-form');
 const alertBox = document.getElementById('login-alert');

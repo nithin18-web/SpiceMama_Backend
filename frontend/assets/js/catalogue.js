@@ -1,9 +1,9 @@
 // Catalogue: GET /products with category, q and page, kept in the address bar so it can be shared.
-import { api, describeError } from './api-client.js';
-import { config } from './config.js';
-import { h, stateBlock } from './ui.js';
-import { productCard, skeletonCards } from './cards.js';
-import { observeReveals } from './site.js';
+import { api, describeError } from './api-client.js?v=20261202b';
+import { config } from './config.js?v=20261202b';
+import { h, stateBlock } from './ui.js?v=20261202b';
+import { productCard, skeletonCards } from './cards.js?v=20261202b';
+import { observeReveals } from './site.js?v=20261202b';
 
 const grid = document.getElementById('grid');
 const chips = document.getElementById('chips');

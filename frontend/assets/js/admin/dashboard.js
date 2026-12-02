@@ -1,6 +1,6 @@
-import { api } from '../api-client.js';
-import { h } from '../ui.js';
-import { requireAdmin, reportError, statusBadge } from './admin-core.js';
+import { api } from '../api-client.js?v=20261202b';
+import { h } from '../ui.js?v=20261202b';
+import { requireAdmin, reportError, statusBadge } from './admin-core.js?v=20261202b';
 
 await requireAdmin();
 

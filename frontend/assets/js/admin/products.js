@@ -1,8 +1,8 @@
 // Admin product list: filter by status, search, publish / unpublish / archive.
-import { api } from '../api-client.js';
-import { h, toast } from '../ui.js';
-import { primaryImage } from '../product-look.js';
-import { requireAdmin, reportError, statusBadge, busy, confirmDialog, publishProblems, publishMessage, publishFailure } from './admin-core.js';
+import { api } from '../api-client.js?v=20261202b';
+import { h, toast } from '../ui.js?v=20261202b';
+import { primaryImage } from '../product-look.js?v=20261202b';
+import { requireAdmin, reportError, statusBadge, busy, confirmDialog, publishProblems, publishMessage, publishFailure } from './admin-core.js?v=20261202b';
 
 await requireAdmin();
 
