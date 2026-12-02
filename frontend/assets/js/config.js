@@ -35,6 +35,5 @@ export const config = Object.freeze({
     email: 'andhrastandardproducts@gmail.com',
     // Empty until the owner confirms a WhatsApp business number. Buttons stay hidden while empty.
     whatsapp: '',
-    fssai: '10115030000441',
   },
 });
