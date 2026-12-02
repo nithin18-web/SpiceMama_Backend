@@ -1,0 +1,25 @@
+# PREVIEW site (preview.spicemama.in) — for the client to review before it goes live. Not indexed by search engines.
+Options -Indexes
+ErrorDocument 404 /404.html
+
+# The private app lives at /home/spicemam/app, whatever folder this preview is placed in.
+SetEnv SPICEMAMA_APP_PATH /home/spicemam/app
+
+RewriteEngine On
+# All API traffic goes to the front controller (same live database, read-only for visitors).
+RewriteRule ^api/v1(?:/.*)?$ api/index.php [L,QSA]
+# Admin is only on the live site.
+RewriteRule ^admin(/.*)?$ - [R=404,L]
+
+# Keep the preview out of search engines.
+<IfModule mod_headers.c>
+    Header set X-Robots-Tag "noindex, nofollow"
+    <FilesMatch "\.html$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
+
+# Never serve dotfiles, PHP error_log files, SQL dumps, environment files or source artefacts.
+<FilesMatch "(^\.|^error_log$|\.(?:sql|gz|dump|env|ini|log|md|yaml|lock|json)$)">
+    Require all denied
+</FilesMatch>
